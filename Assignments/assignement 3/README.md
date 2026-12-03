@@ -1,4 +1,4 @@
-# Assignment 3 — Welly WebStore (Progress: ~25–33%)
+# Assignment 3 — Welly WebStore 
 
 ## 1. Reference Website
 - Same reference site as Assignment 2: **GetWelly** (`https://www.getwelly.com/`)
@@ -9,7 +9,7 @@
 - Bootstrap 5
 - Plain JavaScript (ES6+, Lectures 11–13)
 
-## 3. Completed Portion (~25–33%)
+## 3. Completed Portion 
 - Carried over the Assignment 2 static layout (`index.html`, `product.html`, `css/style.css`, and `assets/`).
 - Added `script.js` with an in-memory `cart` array.
 - Implemented working **Add to Cart** buttons on `index.html` and the quantity form on `product.html` using `document.querySelector`, `document.querySelectorAll`, `addEventListener`, `find()`, and `reduce()`.
