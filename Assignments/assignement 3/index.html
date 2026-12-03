@@ -16,8 +16,8 @@
     <nav class="navbar navbar-expand">
       <div class="container-fluid flex-wrap px-3 px-lg-5">
         <ul class="navbar-nav header-left">
-          <li class="nav-item"><a class="nav-link" href="index.html">Products</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#categories">Welly World</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Welly World</a></li>
           <li class="nav-item"><a class="nav-link" href="#footer">Find Us</a></li>
         </ul>
 
@@ -26,13 +26,13 @@
         </a>
 
         <div class="header-right">
-          <form class="search-form d-none d-md-flex" action="index.html" method="GET">
+          <form id="search-form" class="search-form d-none d-md-flex" action="index.html" method="GET">
             <i class="bi bi-search"></i>
             <label for="search" class="visually-hidden">Search</label>
             <input type="text" id="search" name="q" class="search-input" placeholder="SEARCH">
           </form>
 
-          <a href="product.html" class="cart-link" title="Cart">
+          <a href="cart.html" class="cart-link" title="Cart">
             <i class="bi bi-bag fs-5"></i>
             <span id="cart-count" class="cart-badge">0</span>
           </a>
@@ -65,7 +65,7 @@
       <img src="assets/images/hero-desktop.jpg" alt="Welly Bandages" class="hero-img">
       <div class="hero-text">
         <h1 class="hero-title">Play On!<br>Because Welly<br>Stays On.</h1>
-        <a href="product.html" class="btn hero-btn">Shop Now</a>
+        <a href="#products" class="btn hero-btn">Shop Now</a>
       </div>
     </section>
 
@@ -75,7 +75,7 @@
         <h2 class="section-title text-center mb-4">Shop by Category</h2>
         <div class="row g-4">
           <div class="col-12 col-md-4">
-            <a href="product.html" class="category-card">
+            <a href="#products" class="category-card">
               <div class="category-img-wrapper">
                 <img src="assets/images/cat-bandages.jpg" alt="Bandages and first aid kits" class="category-img">
               </div>
@@ -83,7 +83,7 @@
             </a>
           </div>
           <div class="col-12 col-md-4">
-            <a href="product.html" class="category-card">
+            <a href="#products" class="category-card">
               <div class="category-img-wrapper">
                 <img src="assets/images/cat-wipes.jpg" alt="First aid wipes" class="category-img">
               </div>
@@ -91,7 +91,7 @@
             </a>
           </div>
           <div class="col-12 col-md-4">
-            <a href="product.html" class="category-card">
+            <a href="#products" class="category-card">
               <div class="category-img-wrapper">
                 <img src="assets/images/cat-patches.jpg" alt="Hydrocolloid patches" class="category-img">
               </div>
@@ -102,142 +102,12 @@
       </div>
     </section>
 
-    <!-- product cards -->
-    <section class="products-section py-5">
+    <!-- product cards (rendered dynamically from products.json via Fetch API) -->
+    <section class="products-section py-5" id="products">
       <div class="container">
         <h2 class="section-title text-center mb-3">Items that folks are excited about lately</h2>
         <p id="cart-message" class="cart-feedback text-center fw-bold small mb-4" aria-live="polite"></p>
-        <div class="row g-4">
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/prod-doggies.jpg" class="card-img-top" alt="Doggies bandages">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Doggies</h3>
-                <p class="card-text">Flex Fabric Bandages</p>
-                <div class="price-row">
-                  <span class="product-price">$7.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="1" data-name="Doggies" data-price="7.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/prod-blemish.jpg" class="card-img-top" alt="Blemish patches">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Blemish Patch - 36CT</h3>
-                <p class="card-text">Hydrocolloid Patches</p>
-                <div class="price-row">
-                  <span class="product-price">$9.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="2" data-name="Blemish Patch - 36CT" data-price="9.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/prod-firstaid.jpg" class="card-img-top" alt="First aid kit">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">First Aid Kit 130CT</h3>
-                <p class="card-text">Large First Aid Kit</p>
-                <div class="price-row">
-                  <span class="product-price">$26.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="3" data-name="First Aid Kit 130CT" data-price="26.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/prod-flutter.jpg" class="card-img-top" alt="Flutter bandages">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Flutter</h3>
-                <p class="card-text">Flex Fabric Bandages</p>
-                <div class="price-row">
-                  <span class="product-price">$9.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="4" data-name="Flutter" data-price="9.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/cat-bandages.jpg" class="card-img-top" alt="Bravery Badges">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Bravery Badges</h3>
-                <p class="card-text">Assorted Fabric Strips</p>
-                <div class="price-row">
-                  <span class="product-price">$10.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="5" data-name="Bravery Badges" data-price="10.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/cat-wipes.jpg" class="card-img-top" alt="First aid wipes">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">First Aid Wipes</h3>
-                <p class="card-text">Antiseptic Cleansing Wipes</p>
-                <div class="price-row">
-                  <span class="product-price">$6.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="6" data-name="First Aid Wipes" data-price="6.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/cat-patches.jpg" class="card-img-top" alt="Face saver patches">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Face Saver Patches</h3>
-                <p class="card-text">Hydrocolloid Spot Patches</p>
-                <div class="price-row">
-                  <span class="product-price">$11.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="7" data-name="Face Saver Patches" data-price="11.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <a href="product.html">
-                <img src="assets/images/prod-doggies.jpg" class="card-img-top" alt="Travel care pack">
-              </a>
-              <div class="card-body text-center">
-                <h3 class="card-title">Travel Care Pack</h3>
-                <p class="card-text">Compact First Aid Tin</p>
-                <div class="price-row">
-                  <span class="product-price">$14.99</span>
-                  <button type="button" class="btn btn-welly-coral add-to-cart-btn" data-id="8" data-name="Travel Care Pack" data-price="14.99">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        <div class="row g-4" id="product-grid"></div>
       </div>
     </section>
 
