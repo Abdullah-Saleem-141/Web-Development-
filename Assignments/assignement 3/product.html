@@ -16,7 +16,7 @@
     <nav class="navbar navbar-expand">
       <div class="container-fluid flex-wrap px-3 px-lg-5">
         <ul class="navbar-nav header-left">
-          <li class="nav-item"><a class="nav-link" href="index.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#products">Products</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#categories">Welly World</a></li>
           <li class="nav-item"><a class="nav-link" href="#footer">Find Us</a></li>
         </ul>
@@ -32,7 +32,7 @@
             <input type="text" id="search" name="q" class="search-input" placeholder="SEARCH">
           </form>
 
-          <a href="product.html" class="cart-link" title="Cart">
+          <a href="cart.html" class="cart-link" title="Cart">
             <i class="bi bi-bag fs-5"></i>
             <span id="cart-count" class="cart-badge">0</span>
           </a>
@@ -65,21 +65,21 @@
       <!-- Product with info -->
       <div class="col-12 col-md-6">
         <div class="product-image-box">
-          <img src="assets/images/prod-doggies.jpg" alt="Doggies Flex Fabric Bandages" class="img-fluid rounded-3">
+          <img id="detail-image" src="assets/images/prod-doggies.jpg" alt="Doggies Flex Fabric Bandages" class="img-fluid rounded-3">
         </div>
       </div>
 
       <div class="col-12 col-md-6">
-        <h1 class="display-5 fw-bold mb-2">Doggies</h1>
-        <p class="text-secondary fw-bold mb-3">Flex Fabric Bandages</p>
-        <p class="product-price-big mb-3">$7.99</p>
-        <p class="mb-4">
+        <h1 id="detail-title" class="display-5 fw-bold mb-2">Doggies</h1>
+        <p id="detail-subtitle" class="text-secondary fw-bold mb-3">Flex Fabric Bandages</p>
+        <p id="detail-price" class="product-price-big mb-3">$7.99</p>
+        <p id="detail-description" class="mb-4">
           Doggies are flex fabric bandages with playful dog patterns. The fabric bends and moves
           with you, so they stay on through playtime, and they come in a reusable tin.
         </p>
 
         <!-- Cart plus quantity -->
-        <form id="product-cart-form" data-id="1" data-name="Doggies" data-price="7.99">
+        <form id="product-cart-form" data-id="1" data-name="Doggies" data-price="7.99" data-image="assets/images/prod-doggies.jpg">
           <div class="mb-3">
             <label for="quantity" class="form-label fw-bold small text-uppercase">Quantity</label>
             <input type="number" id="quantity" name="quantity" class="form-control qty-input" value="1" min="1" max="10">
@@ -88,7 +88,7 @@
           <p id="cart-message" class="cart-feedback fw-bold small mb-4" aria-live="polite"></p>
         </form>
 
-        <ul class="text-secondary fw-bold">
+        <ul id="detail-features" class="text-secondary fw-bold">
           <li>Flex fabric that moves with you</li>
           <li>Sealed on all four sides against germs and dirt</li>
           <li>Stackable, reusable tin</li>
