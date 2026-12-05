@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 3 - Live Email Validator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #222222;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #444444;
+    }
+
+    #emailInput {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 2px solid #cccccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    #emailInput.is-valid {
+      border-color: #198754;
+    }
+
+    #emailInput.is-invalid {
+      border-color: #dc3545;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .feedback.valid {
+      color: #198754;
+    }
+
+    .feedback.invalid {
+      color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Email Validator</h1>
+
+    <label for="emailInput">Email Address:</label>
+    <input type="text" id="emailInput" placeholder="e.g. name@example.com">
+
+    <p id="feedback" class="feedback"></p>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById("emailInput");
+    const feedback = document.getElementById("feedback");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    emailInput.addEventListener("input", () => {
+      const email = emailInput.value.trim();
+
+      if (email === "") {
+        emailInput.classList.remove("is-valid", "is-invalid");
+        feedback.textContent = "";
+        feedback.classList.remove("valid", "invalid");
+        return;
+      }
+
+      if (emailRegex.test(email)) {
+        emailInput.classList.add("is-valid");
+        emailInput.classList.remove("is-invalid");
+        feedback.textContent = "✓ Valid email address";
+        feedback.classList.add("valid");
+        feedback.classList.remove("invalid");
+      } else {
+        emailInput.classList.add("is-invalid");
+        emailInput.classList.remove("is-valid");
+        feedback.textContent = "✗ Please enter a valid email address";
+        feedback.classList.add("invalid");
+        feedback.classList.remove("valid");
+      }
+    });
+  </script>
+</body>
+</html>
