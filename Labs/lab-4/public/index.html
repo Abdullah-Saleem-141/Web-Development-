@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4 - Welly Products</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #faf5ef;
+      color: #444441;
+      margin: 0;
+      padding: 50px 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 4px solid coral;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      color: #222222;
+      font-size: 24px;
+      margin: 0 0 16px;
+    }
+
+    #message {
+      margin: 0;
+    }
+
+    #productList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #productList li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    #productList li:last-child {
+      border-bottom: none;
+    }
+
+    .price {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Welly Products</h1>
+    <p id="message" role="status">Loading products...</p>
+    <ul id="productList" role="list"></ul>
+  </main>
+
+  <script>
+    const productList = document.getElementById("productList");
+    const message = document.getElementById("message");
+
+    function renderProducts(items) {
+      productList.innerHTML = "";
+
+      items.forEach((product) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        const price = document.createElement("span");
+
+        name.textContent = product.name;
+        price.textContent = "$" + product.price.toFixed(2);
+        price.classList.add("price");
+
+        li.appendChild(name);
+        li.appendChild(price);
+        productList.appendChild(li);
+      });
+    }
+
+    fetch("/api/products")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Could not load products.");
+        }
+
+        return response.json();
+      })
+      .then((products) => {
+        renderProducts(products);
+        message.textContent = "";
+      })
+      .catch(() => {
+        message.textContent = "Could not load products.";
+      });
+  </script>
+</body>
+</html>
