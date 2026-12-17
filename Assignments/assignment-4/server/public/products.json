@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Doggies",
+    "subtitle": "Flex Fabric Bandages",
+    "category": "Bandages",
+    "price": 7.99,
+    "image": "assets/images/prod-doggies.jpg",
+    "alt": "Doggies bandages",
+    "description": "Doggies are flex fabric bandages with playful dog patterns. The fabric bends and moves with you, so they stay on through playtime, and they come in a reusable tin.",
+    "features": [
+      "Flex fabric that moves with you",
+      "Sealed on all four sides against germs and dirt",
+      "Stackable, reusable tin"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Blemish Patch - 36CT",
+    "subtitle": "Hydrocolloid Patches",
+    "category": "Hydrocolloid Patches",
+    "price": 9.99,
+    "image": "assets/images/prod-blemish.jpg",
+    "alt": "Blemish patches",
+    "description": "Face Saver hydrocolloid patches absorb excess fluid and protect blemishes from picking while keeping skin calm and clean.",
+    "features": [
+      "Gentle hydrocolloid absorbs impurities",
+      "Protective barrier against dirt and picking",
+      "Includes 36 clear patches in a reusable tin"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "First Aid Kit 130CT",
+    "subtitle": "Large First Aid Kit",
+    "category": "First Aid Kits",
+    "price": 26.99,
+    "image": "assets/images/prod-firstaid.jpg",
+    "alt": "First aid kit",
+    "description": "Our family-sized First Aid Kit packs 130 essential bandages, ointments, and care supplies inside a durable, stackable tin built for home or travel.",
+    "features": [
+      "130 assorted bandages and first aid essentials",
+      "Organized compartments for quick access",
+      "Durable, reusable metal storage tin"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Flutter",
+    "subtitle": "Flex Fabric Bandages",
+    "category": "Bandages",
+    "price": 9.99,
+    "image": "assets/images/prod-flutter.jpg",
+    "alt": "Flutter bandages",
+    "description": "Colorful butterfly and pastel flex fabric bandages designed to stay put through every jump, climb, and adventure.",
+    "features": [
+      "Flexible woven fabric for active movement",
+      "4-sided seal locks out germs and water",
+      "48 assorted bandages in a collectible tin"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Bravery Badges",
+    "subtitle": "Assorted Fabric Strips",
+    "category": "Bandages",
+    "price": 10.99,
+    "image": "assets/images/cat-bandages.jpg",
+    "alt": "Bravery Badges",
+    "description": "Bold, bright Bravery Badges celebrate every scrape and bump with cheerful prints and gentle adhesive.",
+    "features": [
+      "Assorted shapes and playful Welly patterns",
+      "Soft, breathable flex fabric",
+      "Packaged in a reusable tin"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "First Aid Wipes",
+    "subtitle": "Antiseptic Cleansing Wipes",
+    "category": "First Aid Wipes",
+    "price": 6.99,
+    "image": "assets/images/cat-wipes.jpg",
+    "alt": "First aid wipes",
+    "description": "Sting-free antiseptic hand and wound cleansing wipes made for quick cleanups on the playground, trail, or road.",
+    "features": [
+      "Sting-free benzalkonium chloride formula",
+      "Individually wrapped for on-the-go care",
+      "Gentle on sensitive skin"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Face Saver Patches",
+    "subtitle": "Hydrocolloid Spot Patches",
+    "category": "Hydrocolloid Patches",
+    "price": 11.99,
+    "image": "assets/images/cat-patches.jpg",
+    "alt": "Face saver patches",
+    "description": "Ultra-thin hydrocolloid spot patches that blend seamlessly with skin while protecting spots overnight or during the day.",
+    "features": [
+      "Ultra-thin matte finish",
+      "Drug-free hydrocolloid protection",
+      "Easy-peel backing in a travel tin"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Travel Care Pack",
+    "subtitle": "Compact First Aid Tin",
+    "category": "First Aid Kits",
+    "price": 14.99,
+    "image": "assets/images/prod-doggies.jpg",
+    "alt": "Travel care pack",
+    "description": "A pocket-sized emergency kit stocked with flex fabric bandages, cleansing wipes, and antibiotic ointment for day trips.",
+    "features": [
+      "Compact tin fits in backpacks and glove boxes",
+      "Includes bandages, wipes, and ointment",
+      "Refillable and reusable case"
+    ]
+  }
+]

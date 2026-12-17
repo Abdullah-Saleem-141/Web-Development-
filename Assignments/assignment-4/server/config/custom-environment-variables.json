@@ -1,0 +1,7 @@
+{
+  "port": {
+    "__name": "WELLY_PORT",
+    "__format": "number"
+  },
+  "mongoURI": "WELLY_MONGO_URI"
+}

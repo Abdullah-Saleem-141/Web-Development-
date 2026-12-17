@@ -1,0 +1,20 @@
+{
+  "name": "welly-assignment-4",
+  "version": "1.0.0",
+  "description": "Welly WebStore for CSC336 Assignment 4",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "seed": "node --env-file-if-exists=.env seed.js"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "config": "^4.4.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
