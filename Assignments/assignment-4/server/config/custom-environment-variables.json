@@ -3,5 +3,6 @@
     "__name": "WELLY_PORT",
     "__format": "number"
   },
-  "mongoURI": "WELLY_MONGO_URI"
+  "mongoURI": "WELLY_MONGO_URI",
+  "jwtSecret": "WELLY_JWT_SECRET"
 }

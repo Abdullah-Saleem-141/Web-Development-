@@ -9,12 +9,18 @@ Use Node.js 22.9 or newer, npm, and MongoDB. In PowerShell, run these commands f
 ```powershell
 Set-Location 'Assignments/assignment-4/server'
 npm.cmd ci
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 The example `.env` connects to the local `welly_assignment_4` database on port `27017`. If MongoDB is installed as a Windows service and is stopped, run `Start-Service MongoDB` from an administrator PowerShell. [MongoDB on Windows](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/)
 
 To use Atlas, allow your IP address in Atlas and replace `WELLY_MONGO_URI` in `.env` with the cluster connection string for your MongoDB user. Set the database name in the URI to `welly_assignment_4` or another database reserved for this project. Keep `.env` local. [Connect to Atlas](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
+
+Set a random `WELLY_JWT_SECRET` in `.env` for authentication. The following command generates a 64-character secret locally if the variable is missing or empty. It preserves an existing secret and does not print the generated value.
+
+```powershell
+node -e 'const fs = require("node:fs"); const file = fs.readFileSync(".env", "utf8"); if (!require("node:util").parseEnv(file).WELLY_JWT_SECRET) fs.appendFileSync(".env", "\nWELLY_JWT_SECRET=" + require("node:crypto").randomBytes(32).toString("hex") + "\n");'
+```
 
 ```powershell
 npm.cmd run seed
@@ -23,9 +29,9 @@ npm.cmd start
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Express starts serving the site after MongoDB connects. The seed inserts missing products by their Assignment 3 IDs and keeps any existing documents. A separate test database can be selected with `WELLY_MONGO_URI` before running the seed.
 
-## Phase 1 scope
+## Phase 2 scope
 
-`server/public/` contains the homepage with search, product detail page, browser cart, checkout form, styles, and images from Assignment 3. In Phase 1, `public/products.json` still supplies the copied storefront and also provides the seed data. The product APIs, account and order routes, and browser integration are tracked in [the requirement checklist](REQUIREMENTS.md).
+`server/public/` contains the existing homepage, product page, cart, checkout form, styles, and images. The storefront continues to load `public/products.json` until Phase 3. The new APIs use MongoDB for their data. See the [requirement checklist](REQUIREMENTS.md).
 
 | MongoDB collection | Model | Data |
 | --- | --- | --- |
@@ -33,7 +39,51 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Express starts serving the 
 | `users` | `User` | Name, unique email, and password hash excluded from query results by default |
 | `orders` | `Order` | User reference, cart item snapshots with references to products, shipping information, and total |
 
+## REST API
+
+| Method | Path | Successful response | Access |
+| --- | --- | --- | --- |
+| GET | `/api/products` | `200`, array of catalog products | Public |
+| GET | `/api/products/:id` | `200`, one product by numeric ID | Public |
+| POST | `/api/auth/register` | `201`, token and public user fields | Public |
+| POST | `/api/auth/login` | `200`, token and public user fields | Public |
+| POST | `/api/orders` | `201`, confirmation and saved order | JWT required |
+
+Register with a JSON body containing `name`, `email`, and `password`. Use an email address and password of at least 8 characters and at most 72 UTF-8 bytes. Login accepts `email` and `password`. Both return `{ "token": "...", "user": { "id": "...", "name": "...", "email": "..." } }`. Passwords are hashed with bcrypt (cost 10). The one-hour JWT is sent to protected routes in the `x-auth-token` header.
+
+For `POST /api/orders`, send the token and the cart as JSON using this structure. IDs and quantities must be numbers. Each product may appear once, with a quantity from 1 to 99.
+
+```json
+{
+  "items": [{ "productId": 1, "quantity": 2 }, { "productId": 2, "quantity": 1 }],
+  "shippingInfo": {
+    "name": "Test Buyer",
+    "email": "buyer@example.test",
+    "phone": "0300-1234567",
+    "address": "House 10, Test Street, Lahore"
+  }
+}
+```
+
+With the original prices, the response has `message: "Order placed successfully."` and an `order` object containing `_id`, `user`, `items`, `shippingInfo`, `total` (25.97), and timestamps. Prices and the account ID come from the server. Errors use `{ "message": "..." }` with `400` for invalid data, `401` for invalid credentials or tokens, `404` for missing products, `409` for duplicate accounts, and `500` for server failures.
+
+## Test with Postman and MongoDB Compass
+
+1. From `server/`, with MongoDB running, use a separate test database on the local service.
+
+   ```powershell
+   $env:WELLY_MONGO_URI = 'mongodb://127.0.0.1:27017/welly_assignment_4_manual_test'
+   npm.cmd run seed
+   npm.cmd start
+   ```
+
+2. Import `server/postman_collection.json` into Postman. Set the collection's `test_email` to a new test email, set `test_password` to a disposable test password, and check `base_url` matches the server port. The register and login requests save the returned token into `jwt_token` automatically.
+3. Run **Get All Products**, **Get One Product**, **Register & Get Token**, **Login & Get Token**, and **Place Order**. Expect `200`, `200`, `201`, `200`, and `201` respectively. For negative tests, try product IDs `abc` and `999`, repeat registration, change the login password, disable the token header, and send empty or invalid cart items. For the original catalog, adding a client's fake `price` or `total` to the example order still produces 25.97. Use a successful login to refresh an expired or cleared token.
+4. In Compass, connect to `mongodb://127.0.0.1:27017`, refresh the database list, and open `welly_assignment_4_manual_test`. Confirm `products` has eight catalog entries, `users` has the test account with a `passwordHash`, and `orders` has the saved order with its user reference, quantities, database prices and total. Keep the actual token and test password local.
+5. Stop Express with Ctrl+C. Run `Remove-Item Env:WELLY_MONGO_URI` to return to the project configuration in `.env` for the next run.
+
 ## Course references
 
 - [CSC336 course site](https://cuinotes.com/web-technologies/), [lecture slides](https://cuinotes.com/lecture-slides/csc336/), and [Express tutorial](https://cuinotes.com/tutorials/express/express-server-crud/).
 - [Instructor’s demo server](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/server.js), [configuration mapping](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/config/custom-environment-variables.json), [Product model](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/models/Product.js), and [seed script](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/seed.js) guided the Express setup, environment settings, model layout, and seed workflow. The Welly code and seed data are specific to this assignment.
+- [Lecture 19 — Status codes](https://cuinotes.com/web-technologies/lecture-19-http-status-codes-and-headers/), [Lecture 21 — Middleware](https://cuinotes.com/web-technologies/lecture-21-middleware/), and [Lecture 25 — REST and authentication](https://cuinotes.com/web-technologies/lecture-25-rest-api-development-and-authentication/) guided the API behavior. The demo's [customer API](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/routes/api/shop.js) and [authentication middleware](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/middlewares/userAuth.js) provided the routing, hashing, JWT and trusted-order-price patterns.

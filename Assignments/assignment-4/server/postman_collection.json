@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Welly Assignment 4 API",
+    "description": "CSC336 product, authentication and order APIs. Set the test account variables before running Auth. Register or log in to save the token for Orders.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:3000" },
+    { "key": "test_name", "value": "Test Buyer" },
+    { "key": "test_email", "value": "buyer@example.test" },
+    { "key": "test_password", "value": "" },
+    { "key": "product_id", "value": "1" },
+    { "key": "jwt_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/products"
+          },
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Returns products', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"
+            ] } }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get One Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/products/{{product_id}}"
+          },
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Returns the requested product', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('product_id'))); });"
+            ] } }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register & Get Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{test_name}}\",\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/api/auth/register"
+          },
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Account created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.unset('jwt_token');",
+              "if (pm.response.code === 201) { pm.collectionVariables.set('jwt_token', pm.response.json().token); }"
+            ] } }
+          ],
+          "response": []
+        },
+        {
+          "name": "Login & Get Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/api/auth/login"
+          },
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Logged in', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.unset('jwt_token');",
+              "if (pm.response.code === 200) { pm.collectionVariables.set('jwt_token', pm.response.json().token); }"
+            ] } }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-auth-token", "value": "{{jwt_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [{ \"productId\": 1, \"quantity\": 2 }, { \"productId\": 2, \"quantity\": 1 }],\n  \"shippingInfo\": {\n    \"name\": \"{{test_name}}\",\n    \"email\": \"{{test_email}}\",\n    \"phone\": \"0300-1234567\",\n    \"address\": \"House 10, Test Street, Lahore\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{base_url}}/api/orders"
+          },
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Order created', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().order.total).to.eql(25.97); });"
+            ] } }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}
