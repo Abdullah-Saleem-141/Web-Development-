@@ -29,9 +29,21 @@ npm.cmd start
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Express starts serving the site after MongoDB connects. The seed inserts missing products by their Assignment 3 IDs and keeps any existing documents. A separate test database can be selected with `WELLY_MONGO_URI` before running the seed.
 
-## Phase 2 scope
+## Storefront
 
-`server/public/` contains the existing homepage, product page, cart, checkout form, styles, and images. The storefront continues to load `public/products.json` until Phase 3. The new APIs use MongoDB for their data. See the [requirement checklist](REQUIREMENTS.md).
+The existing homepage, product page, cart, checkout form, styles and images are in `server/public/`. The homepage and product detail page use Fetch to read product information from MongoDB through the REST API. The existing search filters by name, subtitle or category, and the cart is saved in browser local storage. `server/products.json` contains the original seed catalog, outside the public directory. Express serves only the frontend and the five APIs.
+
+| Page | URL |
+| --- | --- |
+| Homepage | `/` |
+| Product detail | `/product.html?id=1` |
+| Cart and checkout | `/cart.html` |
+| Login | `/login.html` |
+| Registration | `/register.html` |
+
+Registration and login use the existing account APIs. The JWT is kept in local storage and cleared on logout or expiry. Checkout redirects guests to login, retains the cart through authentication, and sends numeric IDs, quantities and shipping information to the protected orders API. The confirmation uses the saved order's total and clears the cart after success. Failed orders keep the cart, and the submit button is disabled during the pending request.
+
+The original storefront's Bootstrap 5 CSS and icon CDN links are retained. The added frontend behavior uses HTML, CSS, Vanilla JavaScript and Fetch. Loading those original styles and icons requires access to the CDN. See the [requirement checklist](REQUIREMENTS.md) for verified tests.
 
 | MongoDB collection | Model | Data |
 | --- | --- | --- |
@@ -82,8 +94,22 @@ With the original prices, the response has `message: "Order placed successfully.
 4. In Compass, connect to `mongodb://127.0.0.1:27017`, refresh the database list, and open `welly_assignment_4_manual_test`. Confirm `products` has eight catalog entries, `users` has the test account with a `passwordHash`, and `orders` has the saved order with its user reference, quantities, database prices and total. Keep the actual token and test password local.
 5. Stop Express with Ctrl+C. Run `Remove-Item Env:WELLY_MONGO_URI` to return to the project configuration in `.env` for the next run.
 
+## Test in the browser
+
+With the server and MongoDB running (the separate manual test database above can be used), open `http://127.0.0.1:3000`.
+
+1. Search for a product, open its detail page, add two Doggies and one Blemish Patch to the cart, and check the total is $25.97. Change or remove quantities to verify the cart controls.
+2. Click **Place Order** while logged out. Register a disposable test account or log in to the account created in Postman. The website returns to the cart with its contents intact.
+3. Fill in the checkout fields and submit. The order confirmation shows the server-calculated total and order ID, and the cart becomes empty. Refresh Compass to verify the order in the selected database.
+4. Try duplicate registration, an incorrect password, invalid shipping fields and logout. Open Chrome DevTools (**F12**) and its Network tab, reload the homepage, and inspect `GET /api/products`. Use the device toolbar to test the mobile layout.
+
+## Completion evidence
+
+The full browser flow was exercised in Chrome against a temporary MongoDB instance, including rejected requests, successful checkout, persistence and responsive layouts at 375, 768 and 1440 pixels. The earlier backend and seed regression checks were repeated against isolated data. See [REQUIREMENTS.md](REQUIREMENTS.md) for the results and [the completion PDF](FA24-BCS-141-Assignment4.pdf) for genuine screenshots and selectable source code.
+
 ## Course references
 
 - [CSC336 course site](https://cuinotes.com/web-technologies/), [lecture slides](https://cuinotes.com/lecture-slides/csc336/), and [Express tutorial](https://cuinotes.com/tutorials/express/express-server-crud/).
 - [Instructor’s demo server](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/server.js), [configuration mapping](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/config/custom-environment-variables.json), [Product model](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/models/Product.js), and [seed script](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/seed.js) guided the Express setup, environment settings, model layout, and seed workflow. The Welly code and seed data are specific to this assignment.
 - [Lecture 19 — Status codes](https://cuinotes.com/web-technologies/lecture-19-http-status-codes-and-headers/), [Lecture 21 — Middleware](https://cuinotes.com/web-technologies/lecture-21-middleware/), and [Lecture 25 — REST and authentication](https://cuinotes.com/web-technologies/lecture-25-rest-api-development-and-authentication/) guided the API behavior. The demo's [customer API](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/routes/api/shop.js) and [authentication middleware](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/middlewares/userAuth.js) provided the routing, hashing, JWT and trusted-order-price patterns.
+- [Lecture 15 — Fetch API](https://cuinotes.com/web-technologies/lecture-15-async-javascript-promises-fetch/) and the demo's [authentication flow](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/react-app/src/context/AuthContext.jsx) and [API integration](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/blob/main/web-app/react-app/src/services/api.js) guided the frontend requests and token handling.

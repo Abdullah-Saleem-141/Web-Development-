@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const connectDatabase = require("./config/database");
 const Product = require("./models/Product");
-const products = require("./public/products.json");
+const products = require("./products.json");
 
 async function seedProducts() {
     try {
