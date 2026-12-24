@@ -26,6 +26,11 @@
      </a>
 
      <div class="header-right">
+       <% if (locals.isAdmin) { %>
+         <form method="POST" action="/admin/logout">
+           <button class="btn btn-welly-coral">Logout</button>
+         </form>
+       <% } %>
       <form class = "search-form d-none d-md-flex" action = "/#products" method="GET">
       <i class = "bi bi-search"></i>
       <label for = "search" class = "visually-hidden"> Search

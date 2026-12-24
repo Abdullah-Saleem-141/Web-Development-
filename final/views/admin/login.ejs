@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<main class="products-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <form method="POST" action="/admin/login" class="card product-card p-4">
+          <h1 class="section-title mb-4">Admin Login</h1>
+          <% if (error) { %>
+            <p class="alert alert-danger" role="alert"><%= error %></p>
+          <% } %>
+          <label class="form-label" for="password">Password</label>
+          <input type="password" class="form-control mb-3" name="password"
+                 id="password" autocomplete="current-password" required>
+          <button class="btn btn-welly-coral py-2">Log in</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
