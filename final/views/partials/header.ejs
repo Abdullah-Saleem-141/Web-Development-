@@ -26,11 +26,11 @@
      </a>
 
      <div class="header-right">
-      <form class = "search-form d-none d-md-flex" action = "/" method="GET">
+      <form class = "search-form d-none d-md-flex" action = "/#products" method="GET">
       <i class = "bi bi-search"></i>
       <label for = "search" class = "visually-hidden"> Search
         </label>
-        <input type="text" id="search" name="q" class="search-input" placeholder="SEARCH">
+        <input type="text" id="search" name="q" class="search-input" placeholder="SEARCH" value="<%= locals.q || '' %>" >
         </form>
 
         <a href = "/#products" class = " cart-link " title = " Cart ">

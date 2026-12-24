@@ -15,7 +15,7 @@
     <h2 class = "section-title text-center mb-4"> Shop by Category</h2>
   <div class = "row g-4">
    <div class = "col-12 col-md-4">
-    <a href = "/#products" class = "category-card">
+    <a href = "/?category=Bandages#products" class = "category-card">
       <div class = "category-img-wrapper">
         <img src = "/assets/images/cat-bandages.jpg" alt="Bandages and first aid kits" class = "category-img">
       </div>
@@ -23,7 +23,7 @@
     </a>
    </div>
    <div class = "col-12 col-md-4">
-    <a href = "/#products" class = "category-card">
+    <a href = "/?category=First+Aid+Wipes#products" class = "category-card">
       <div class = "category-img-wrapper">
       <img src = "/assets/images/cat-wipes.jpg" alt = " First aid wipes" class = "category-img">
      </div>
@@ -31,7 +31,7 @@
     </a>
    </div>
    <div class = "col-12 col-md-4">
-     <a href  ="/#products" class ="category-card">
+     <a href  ="/?category=Hydrocolloid+Patches#products" class ="category-card">
       <div class = "category-img-wrapper">
         <img src = "/assets/images/cat-patches.jpg" alt="Hydrocolloid patches" class = "category-img">
       </div>
@@ -47,8 +47,35 @@
   <section id="products" class = "products-section py-5">
     <div class = "container">
        <h2 class = "section-title text-center mb-5"> Items that folks are excited about lately</h2>
-       <% if (!products.length) { %>
-         <p class="text-center">No products available</p>
+       <form action="/#products" method="GET" class="row g-2 align-items-end mb-3">
+         <div class="col-md-4">
+           <label for="nameSearch" class="form-label">Product name</label>
+           <input class="form-control" id="nameSearch" name="q" value="<%= q %>">
+         </div>
+         <div class="col-md-3">
+           <label for="category" class="form-label">Category</label>
+           <select class="form-select" name="category" id="category">
+             <option value="">All categories</option>
+             <% for (const item of categories) { %>
+               <option value="<%= item %>" <%= category === item ? "selected" : "" %>><%= item %></option>
+             <% } %>
+           </select>
+         </div>
+         <div class="col-md-3">
+           <label for="sort" class="form-label">Sort by</label>
+           <select class="form-select" name="sort" id="sort">
+             <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+             <option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price low to high</option>
+             <option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price high to low</option>
+           </select>
+         </div>
+         <div class="col-md-2">
+           <button class="btn btn-welly-coral w-100 py-2">Search</button>
+         </div>
+       </form>
+       <p>Showing <%= products.length %> of <%= total %> products</p>
+       <% if (!total) { %>
+         <p class="text-center"><%= categories.length ? "No products match your search" : "No products available" %></p>
        <% } %>
        <div class="row g-4">
          <% for (const product of products) { %>
@@ -65,6 +92,11 @@
                    </a>
                  </h3>
                  <p class="card-text"><%= product.category %></p>
+                 <% if (product.stock === 0) { %>
+                   <p class="fw-bold text-danger">Out of stock</p>
+                 <% } else if (product.stock < 7) { %>
+                   <p class="fw-bold">Low stock</p>
+                 <% } %>
                  <div class="price-row">
                    <span class="product-price">$<%= product.price.toFixed(2) %></span>
                    <a href="/products/<%= product._id %>" class="btn btn-welly-coral">Add to Cart</a>
@@ -74,6 +106,21 @@
            </div>
          <% } %>
        </div>
+       <% if (total) { %>
+         <nav class="d-flex flex-wrap justify-content-center gap-2 mt-4" aria-label="Product pages">
+           <a class="btn btn-yellow-pill <%= page === 1 ? 'disabled' : '' %>"
+              href="/?<%= query %>&amp;page=<%= page - 1 %>#products">Previous</a>
+           <% for (let i = 1; i <= pages; i++) { %>
+             <% if (i === page) { %>
+               <span class="btn btn-welly-coral" aria-current="page"><%= i %></span>
+             <% } else { %>
+               <a class="btn btn-yellow-pill" href="/?<%= query %>&amp;page=<%= i %>#products"><%= i %></a>
+             <% } %>
+           <% } %>
+           <a class="btn btn-yellow-pill <%= page === pages ? 'disabled' : '' %>"
+              href="/?<%= query %>&amp;page=<%= page + 1 %>#products">Next</a>
+         </nav>
+       <% } %>
     </div>
   </section>
 
