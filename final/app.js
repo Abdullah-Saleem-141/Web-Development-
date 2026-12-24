@@ -12,6 +12,16 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", productRoutes);
 
 
+app.use((req, res) => {
+    res.status(404).render("error", { status: 404, message: "Page not found" });
+});
+
+app.use((error, req, res, next) => {
+    console.error(error);
+    if (res.headersSent) return next(error);
+    res.status(500).render("error", { status: 500, message: "Something went wrong" });
+});
+
 async function startServer() {
     try {
         await connectDatabase();
