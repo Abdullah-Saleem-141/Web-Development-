@@ -2,7 +2,42 @@
 
 <main class="products-section py-5">
   <div class="container">
-    <h1 class="section-title">Manage Products</h1>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+      <h1 class="section-title mb-0">Manage Products</h1>
+      <a class="btn btn-welly-coral px-4 py-2" href="/admin/products/new">Add Product</a>
+    </div>
+    <% if (message) { %>
+      <p class="alert alert-success" role="alert"><%= message %></p>
+    <% } %>
+    <div class="table-responsive rounded-4">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const product of products) { %>
+            <tr>
+              <td><%= product.name %></td>
+              <td><%= product.category %></td>
+              <td>$<%= product.price.toFixed(2) %></td>
+              <td><%= product.stock %></td>
+              <td class="text-end text-nowrap">
+                <a class="btn btn-yellow-pill" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                <form class="d-inline" method="POST" action="/admin/products/<%= product._id %>/delete">
+                  <button class="btn btn-welly-coral">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
   </div>
 </main>
 

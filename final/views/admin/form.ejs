@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+
+<main class="products-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <form method="POST" class="card product-card p-4"
+              action="/admin/products<%= product._id ? '/' + product._id : '' %>">
+          <h1 class="section-title mb-4"><%= product._id ? "Edit Product" : "Add Product" %></h1>
+          <% if (errors.length) { %>
+            <ul class="alert alert-danger ps-5" role="alert">
+              <% for (const error of errors) { %>
+                <li><%= error %></li>
+              <% } %>
+            </ul>
+          <% } %>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="name">Name</label>
+              <input class="form-control" id="name" name="name" value="<%= product.name %>">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="category">Category</label>
+              <select class="form-select" id="category" name="category">
+                <option value="">Select a category</option>
+                <% if (product.category && !categories.includes(product.category)) { %>
+                  <option selected value="<%= product.category %>"><%= product.category %></option>
+                <% } %>
+                <% for (const item of categories) { %>
+                  <option value="<%= item %>" <%= item === product.category ? "selected" : "" %>><%= item %></option>
+                <% } %>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="price">Price ($)</label>
+              <input class="form-control" id="price" name="price" inputmode="decimal" value="<%= product.price %>">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="stock">Stock</label>
+              <input class="form-control" id="stock" name="stock" inputmode="numeric" value="<%= product.stock %>">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="image">Image path</label>
+              <input class="form-control" id="image" name="image" value="<%= product.image %>"
+                     placeholder="/assets/images/prod-doggies.jpg">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="description">Description</label>
+              <textarea class="form-control" rows="3" id="description" name="description"><%= product.description %></textarea>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-welly-coral px-4 py-2">Save Product</button>
+            <a class="btn btn-yellow-pill px-4 py-2" href="/admin/products">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
